@@ -5,7 +5,9 @@ const transactionsRoute = require('./routes/transactions');
 
 const app = express();
 const cors = require('cors');
-app.use(cors());
+app.use(cors({
+    origin: process.env.FRONTEND_URL || 'http://localhost:5173'
+}));
 app.use(express.json());
 
 const MONGO = process.env.MONGO_URI || 'mongodb://localhost:27017/retailsales';
@@ -37,6 +39,6 @@ app.listen(PORT, () => {
             }).on('error', (err) => {
                 console.error('Keep-alive ping error:', err.message);
             });
-        }, 14 * 60 * 1000); 
+        }, 14 * 60 * 1000);
     }
 });
