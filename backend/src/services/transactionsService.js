@@ -19,7 +19,7 @@ function buildQueryFromParams(q) {
 
   if (search) {
     filter.$text = { $search: search };
-     }
+  }
 
   if (regions) filter.customerRegion = { $in: Array.isArray(regions) ? regions : regions.split(',') };
   if (genders) filter.gender = { $in: Array.isArray(genders) ? genders : genders.split(',') };
@@ -27,7 +27,7 @@ function buildQueryFromParams(q) {
   if (paymentMethods) filter.paymentMethod = { $in: Array.isArray(paymentMethods) ? paymentMethods : paymentMethods.split(',') };
   if (tags) {
     const t = Array.isArray(tags) ? tags : tags.split(',');
-    filter.tags = { $in: t }; 
+    filter.tags = { $in: t };
   }
 
   if (minAge || maxAge) {
@@ -47,7 +47,8 @@ function buildQueryFromParams(q) {
 
 async function queryTransactions(params) {
   const page = Math.max(1, Number(params.page) || 1);
-  const pageSize = Math.min(100, Number(params.pageSize) || 10); 
+  const pageSize = Math.min(100, Number(params.pageSize) || 10);
+  const skip = (page - 1) * pageSize;
 
   const sortBy = params.sortBy || 'date';
   const sortDir = params.sortDir === 'asc' ? 1 : -1;
@@ -55,7 +56,7 @@ async function queryTransactions(params) {
   const filter = buildQueryFromParams(params);
 
   const sortMap = {
-    date: { date: -1 }, 
+    date: { date: -1 },
     quantity: { quantity: sortDir },
     customerName: { customerName: sortDir }
   };
@@ -65,7 +66,7 @@ async function queryTransactions(params) {
   let projection = {};
   if (filter.$text) {
     projection = { score: { $meta: "textScore" } };
-    
+
   }
 
   const [data, total] = await Promise.all([
