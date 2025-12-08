@@ -3,6 +3,7 @@ import React from 'react';
 const REGIONS = ['East', 'West', 'North', 'South', 'Central'];
 const GENDERS = ['Male', 'Female'];
 const CATEGORIES = ['Clothing', 'Electronics', 'Beauty', 'Home', 'Sports']; 
+const TAGS = ['Promotion', 'Bulk', 'Sale', 'New', 'Urgent'];
 const PAYMENTS = ['UPI', 'Credit Card', 'Debit Card', 'Cash', 'Wallet', 'Net Banking'];
 
 export default function FilterPanel({ filters, onChange }) {
@@ -58,6 +59,18 @@ export default function FilterPanel({ filters, onChange }) {
             <label key={c} style={{display:'flex', alignItems:'center', gap:8, fontWeight:400, fontSize:'0.9rem'}}>
               <input type="checkbox" checked={isChecked('productCategories', c)} onChange={() => toggle('productCategories', c)} style={{width:'auto'}} />
               {c}
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div className="filter-group">
+        <label>Tags</label>
+        <div style={{display:'flex', flexDirection:'column', gap:6}}>
+          {TAGS.map(t => (
+            <label key={t} style={{display:'flex', alignItems:'center', gap:8, fontWeight:400, fontSize:'0.9rem'}}>
+              <input type="checkbox" checked={isChecked('tags', t)} onChange={() => toggle('tags', t)} style={{width:'auto'}} />
+              {t}
             </label>
           ))}
         </div>

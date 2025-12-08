@@ -16,8 +16,9 @@ export default function App() {
     genders: initialQuery.genders ? initialQuery.genders.split(',') : [],
     minAge: initialQuery.minAge || '',
     maxAge: initialQuery.maxAge || '',
-    productCategories: initialQuery.productCategories || '',
-    paymentMethods: initialQuery.paymentMethods || '',
+    productCategories: initialQuery.productCategories ? initialQuery.productCategories.split(',') : [],
+    paymentMethods: initialQuery.paymentMethods ? initialQuery.paymentMethods.split(',') : [],
+    tags: initialQuery.tags ? initialQuery.tags.split(',') : [],
     dateFrom: initialQuery.dateFrom || '',
     dateTo: initialQuery.dateTo || '',
     sortBy: initialQuery.sortBy || 'date',
@@ -35,6 +36,7 @@ export default function App() {
     if (q.genders?.length) q.genders = q.genders.join(',');
     if (q.productCategories?.length) q.productCategories = q.productCategories.join(',');
     if (q.paymentMethods?.length) q.paymentMethods = q.paymentMethods.join(',');
+    if (q.tags?.length) q.tags = q.tags.join(',');
     
     writeQuery(q);
 
